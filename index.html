@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#dff952" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>22 BENDRA BŪTIS REGISTRATION</title>
+  <style>
+    :root {
+      --bg-lime: #dff952;
+      --white: #ffffff;
+      --black: #000000;
+      --magenta: #e639e6;
+      --magenta-hover: #cc26cc;
+      --text-muted: #9e9e9e;
+      --danger-bg: #fdecea;
+      --danger-text: #c62828;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-lime);
+      color: var(--black);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: max(14px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+    }
+
+    .outer-frame {
+      background-color: var(--white);
+      width: 100%;
+      max-width: 440px;
+      border-radius: 36px;
+      padding: 18px 14px 22px;
+      box-shadow: 6px 8px 0px var(--magenta);
+    }
+
+    .inner-card {
+      background-color: var(--white);
+      border: 2.5px solid var(--black);
+      border-radius: 30px;
+      padding: 26px 22px 30px;
+      box-shadow: 5px 8px 0px var(--magenta);
+    }
+
+    .header { text-align: center; margin-bottom: 22px; }
+
+    .logo {
+      display: block;
+      max-width: 240px;
+      width: 100%;
+      height: auto;
+      margin: 0 auto 16px;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.25;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--black);
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--black);
+      line-height: 1.4;
+    }
+
+    .field { margin-bottom: 18px; }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 7px;
+    }
+
+    .req { color: #e53935; margin-left: 2px; }
+
+    input[type="text"], input[type="date"], select {
+      -webkit-appearance: none;
+      appearance: none;
+      display: block;
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      color: var(--black);
+      background-color: var(--white);
+      border: 1.8px solid var(--black);
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input::placeholder { color: var(--text-muted); font-size: 14px; }
+
+    input[type="date"] {
+      color: var(--text-muted);
+      font-size: 15px;
+      text-align: left;
+    }
+
+    input[type="date"].has-value, input[type="date"]:focus { color: var(--black); }
+    input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+
+    .select-wrap { position: relative; }
+
+    .select-wrap::after {
+      content: "▼";
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      color: var(--black);
+      pointer-events: none;
+    }
+
+    select {
+      padding-right: 38px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    select.has-value, select:focus { color: var(--black); }
+
+    input:focus, select:focus {
+      border-color: var(--magenta);
+      box-shadow: 0 0 0 2px rgba(230, 57, 230, 0.2);
+    }
+
+    .submit-wrap {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .btn-submit {
+      width: 100%;
+      max-width: 240px;
+      min-height: 44px;
+      padding: 11px 24px;
+      background-color: var(--magenta);
+      color: var(--bg-lime);
+      border: none;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover:not(:disabled) { background-color: var(--magenta-hover); }
+    .btn-submit:active:not(:disabled) { transform: scale(0.98); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
+
+    .state-view {
+      display: none;
+      text-align: center;
+      padding: 8px 4px;
+    }
+
+    .state-view.active { display: block; }
+
+    .state-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid var(--black);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+      margin-bottom: 14px;
+    }
+
+    .state-badge.eligible { background-color: var(--bg-lime); color: var(--black); }
+    .state-badge.ineligible { background-color: var(--magenta); color: var(--white); }
+
+    .state-title {
+      font-size: 20px;
+      font-weight: 900;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .state-copy {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--black);
+      margin-bottom: 20px;
+    }
+
+    .error-msg {
+      display: none;
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1.5px solid var(--danger-text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.35;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="outer-frame">
+    <main class="inner-card">
+      <section id="formView">
+        <div class="header">
+          <img
+            class="logo"
+            src="https://static.wixstatic.com/media/227e88_0da39615a83942329bb92212a88215f5~mv2.png/v1/crop/x_0,y_0,w_2314,h_995/fill/w_340,h_122,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/with_title_black.png"
+            alt="22 bendra būtis"
+          />
+          <h1>22 BENDRA BŪTIS<br />REGISTRATION</h1>
+          <p class="subtitle">Please fill in your details to register your visit.</p>
+        </div>
+
+        <div id="errorMsg" class="error-msg" role="alert">
+          Could not send your check-in. Please check your connection and try again.
+        </div>
+
+        <form id="checkinForm" novalidate>
+          <div class="field">
+            <label for="fullName">Full name<span class="req">*</span></label>
+            <input
+              type="text"
+              id="fullName"
+              name="fullName"
+              placeholder="Name Surname"
+              required
+              autocomplete="name"
+              autocapitalize="words"
+              enterkeyhint="next"
+            />
+          </div>
+
+          <div class="field">
+            <label for="dob">Date of birth<span class="req">*</span></label>
+            <input type="date" id="dob" name="dob" required />
+          </div>
+
+          <div class="field">
+            <label for="gender">Gender<span class="req">*</span></label>
+            <div class="select-wrap">
+              <select id="gender" name="gender" required>
+                <option value="" disabled selected>Select an option ...</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other / Prefer not to say">Other / Prefer not to say</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="submit-wrap">
+            <button type="submit" id="submitBtn" class="btn-submit">SUBMIT</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="thankYouView" class="state-view">
+        <img
+          class="logo"
+          src="https://static.wixstatic.com/media/227e88_0da39615a83942329bb92212a88215f5~mv2.png/v1/crop/x_0,y_0,w_2314,h_995/fill/w_340,h_122,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/with_title_black.png"
+          alt="22 bendra būtis"
+        />
+        <div class="state-badge eligible">✓</div>
+        <h2 class="state-title">Thank You!</h2>
+        <p class="state-copy">Your visit to <strong>22 bendra būtis</strong> is registered.</p>
+        <div class="submit-wrap">
+          <button type="button" class="btn-submit" onclick="resetView()">NEW CHECK-IN</button>
+        </div>
+      </section>
+
+      <section id="notEligibleView" class="state-view">
+        <img
+          class="logo"
+          src="https://static.wixstatic.com/media/227e88_0da39615a83942329bb92212a88215f5~mv2.png/v1/crop/x_0,y_0,w_2314,h_995/fill/w_340,h_122,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/with_title_black.png"
+          alt="22 bendra būtis"
+        />
+        <div class="state-badge ineligible">!</div>
+        <h2 class="state-title">Not Eligible</h2>
+        <p class="state-copy">Sorry, you do not meet the eligibility criteria to check in at <strong>22 bendra būtis</strong>.</p>
+        <div class="submit-wrap">
+          <button type="button" class="btn-submit" onclick="resetView()">BACK TO FORM</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Keep this URL aligned with the currently running ngrok tunnel.
+    const WEBHOOK_URL = "https://worst-document-bogged.ngrok-free.dev//webhook/youth-center-checkin";
+
+    const form = document.getElementById("checkinForm");
+    const dobInput = document.getElementById("dob");
+    const genderSelect = document.getElementById("gender");
+    const submitBtn = document.getElementById("submitBtn");
+    const errorMsg = document.getElementById("errorMsg");
+
+    const formView = document.getElementById("formView");
+    const thankYouView = document.getElementById("thankYouView");
+    const notEligibleView = document.getElementById("notEligibleView");
+
+    // Use the local calendar date rather than UTC to avoid date shifts near midnight.
+    const today = new Date();
+    const localToday = [
+      today.getFullYear(),
+      String(today.getMonth() + 1).padStart(2, "0"),
+      String(today.getDate()).padStart(2, "0")
+    ].join("-");
+    dobInput.max = localToday;
+
+    dobInput.addEventListener("change", () => {
+      dobInput.classList.toggle("has-value", Boolean(dobInput.value));
+    });
+
+    genderSelect.addEventListener("change", () => {
+      genderSelect.classList.toggle("has-value", Boolean(genderSelect.value));
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      errorMsg.style.display = "none";
+      submitBtn.disabled = true;
+      submitBtn.textContent = "SENDING...";
+
+      const payload = {
+        fullName: document.getElementById("fullName").value.trim(),
+        dob: dobInput.value,
+        gender: genderSelect.value
+      };
+
+      try {
+        const res = await fetch(WEBHOOK_URL, {
+          method: "POST",
+          mode: "cors",
+          headers: {
+            "Content-Type": "application/json",
+            "ngrok-skip-browser-warning": "true"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const responseText = await res.text();
+
+        if (!res.ok) {
+          throw new Error("HTTP " + res.status + ": " + responseText);
+        }
+
+        let data;
+        try {
+          data = JSON.parse(responseText);
+        } catch {
+          throw new Error("n8n did not return JSON. Response: " + responseText);
+        }
+
+        // Accept the response formats previously discussed, but never
+        // silently treat an unknown response as an ineligible visitor.
+        const isEligible =
+          data.status === "eligible" ||
+          data.eligible === true ||
+          data.isEligible === true;
+
+        const isNotEligible =
+          data.status === "not_eligible" ||
+          data.status === "not eligible" ||
+          data.eligible === false ||
+          data.isEligible === false;
+
+        if (isEligible) {
+          formView.style.display = "none";
+          notEligibleView.classList.remove("active");
+          thankYouView.classList.add("active");
+        } else if (isNotEligible) {
+          formView.style.display = "none";
+          thankYouView.classList.remove("active");
+          notEligibleView.classList.add("active");
+        } else {
+          throw new Error("Unexpected n8n response: " + responseText);
+        }
+
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } catch (err) {
+        console.error("Check-in submission failed:", err);
+        errorMsg.textContent =
+          "Could not send your check-in. " +
+          (err.message || "Please check your connection and try again.");
+        errorMsg.style.display = "block";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "SUBMIT";
+      }
+    });
+
+    function resetView() {
+      form.reset();
+      dobInput.classList.remove("has-value");
+      genderSelect.classList.remove("has-value");
+      thankYouView.classList.remove("active");
+      notEligibleView.classList.remove("active");
+      errorMsg.style.display = "none";
+      errorMsg.textContent =
+        "Could not send your check-in. Please check your connection and try again.";
+      formView.style.display = "block";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
